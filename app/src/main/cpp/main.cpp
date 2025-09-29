@@ -14,6 +14,7 @@ extern "C" {
     
 JNIEXPORT void JNICALL
 Java_com_example_testecpp_MainActivity_nativeInit(JNIEnv *env, jobject thiz, jint width, jint height) {
+    (void)env; (void)thiz; // Suppress unused parameter warnings
     LOGI("Native Init: %d x %d", width, height);
     
     if (g_renderer == nullptr) {
@@ -25,6 +26,7 @@ Java_com_example_testecpp_MainActivity_nativeInit(JNIEnv *env, jobject thiz, jin
 
 JNIEXPORT void JNICALL
 Java_com_example_testecpp_MainActivity_nativeRender(JNIEnv *env, jobject thiz) {
+    (void)env; (void)thiz; // Suppress unused parameter warnings
     if (g_renderer != nullptr) {
         g_renderer->render();
     }
@@ -32,6 +34,7 @@ Java_com_example_testecpp_MainActivity_nativeRender(JNIEnv *env, jobject thiz) {
 
 JNIEXPORT void JNICALL
 Java_com_example_testecpp_MainActivity_nativePause(JNIEnv *env, jobject thiz) {
+    (void)env; (void)thiz; // Suppress unused parameter warnings
     LOGI("Native Pause");
     if (g_renderer != nullptr) {
         g_renderer->pause();
@@ -40,6 +43,7 @@ Java_com_example_testecpp_MainActivity_nativePause(JNIEnv *env, jobject thiz) {
 
 JNIEXPORT void JNICALL
 Java_com_example_testecpp_MainActivity_nativeResume(JNIEnv *env, jobject thiz) {
+    (void)env; (void)thiz; // Suppress unused parameter warnings
     LOGI("Native Resume");
     if (g_renderer != nullptr) {
         g_renderer->resume();
@@ -48,6 +52,7 @@ Java_com_example_testecpp_MainActivity_nativeResume(JNIEnv *env, jobject thiz) {
 
 JNIEXPORT void JNICALL
 Java_com_example_testecpp_MainActivity_nativeDestroy(JNIEnv *env, jobject thiz) {
+    (void)env; (void)thiz; // Suppress unused parameter warnings
     LOGI("Native Destroy");
     if (g_renderer != nullptr) {
         g_renderer->destroy();
@@ -58,6 +63,7 @@ Java_com_example_testecpp_MainActivity_nativeDestroy(JNIEnv *env, jobject thiz) 
 
 JNIEXPORT void JNICALL
 Java_com_example_testecpp_MainActivity_nativeTouchEvent(JNIEnv *env, jobject thiz, jint action, jfloat x, jfloat y) {
+    (void)env; (void)thiz; // Suppress unused parameter warnings
     if (g_renderer != nullptr) {
         g_renderer->handleTouch(action, x, y);
     }

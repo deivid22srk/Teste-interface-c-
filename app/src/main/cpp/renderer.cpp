@@ -370,10 +370,8 @@ void Renderer::destroy() {
         m_vbo = 0;
     }
     
-    if (m_vao != 0) {
-        glDeleteVertexArrays(1, &m_vao);
-        m_vao = 0;
-    }
+    // VAO not available in OpenGL ES 2.0
+    m_vao = 0;
     
     if (m_shader) {
         m_shader->destroy();
